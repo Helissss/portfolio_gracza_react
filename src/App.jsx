@@ -5,6 +5,7 @@ import About from './components/About';
 import GamesSection from './components/GamesSection';
 import Achievements from './components/Achievements';
 import Quiz from './components/Quiz';
+import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -12,7 +13,6 @@ export default function App() {
   const [lightboxImg, setLightboxImg] = useState(null);
   const [showTopBtn, setShowTopBtn] = useState(false);
 
-  // Zapis i aplikowanie motywu
   useEffect(() => {
     if (theme) {
       document.documentElement.setAttribute('data-theme', theme);
@@ -27,7 +27,6 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? '' : 'light'));
   };
 
-  // Zamykanie Lightboxa klawiszem Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setLightboxImg(null);
@@ -36,7 +35,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Przycisk powrotu na górę po przewinięciu strony
   useEffect(() => {
     const handleScroll = () => setShowTopBtn(window.scrollY > 300);
     window.addEventListener('scroll', handleScroll);
@@ -54,6 +52,7 @@ export default function App() {
         <GamesSection onOpenLightbox={(img) => setLightboxImg(img)} />
         <Achievements />
         <Quiz />
+        <ContactForm />
       </main>
 
       <Footer />
