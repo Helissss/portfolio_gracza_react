@@ -37,46 +37,28 @@ export default function GamesSection({ onOpenLightbox }) {
         </p>
 
         {/* NOWA FUNKCJONALNOŚĆ: Wyszukiwarka po nazwie/opisie oraz sortowanie */}
-        <div className="filters" style={{ alignItems: 'center' }}>
+        <div className="games-controls">
           <input
             type="search"
+            className="games-search-input"
             placeholder="Szukaj gry po nazwie lub opisie..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Szukaj gry"
-            style={{
-              padding: '0.4rem 0.8rem',
-              minHeight: '44px',
-              minWidth: '240px',
-              borderRadius: '4px',
-              border: '1px solid var(--border)',
-              background: 'var(--bg)',
-              color: 'var(--text)',
-              font: 'inherit'
-            }}
           />
 
           <select
+            className="games-sort-select"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             aria-label="Sortowanie gier"
-            style={{
-              padding: '0.4rem 0.8rem',
-              minHeight: '44px',
-              borderRadius: '4px',
-              border: '1px solid var(--border)',
-              background: 'var(--bg)',
-              color: 'var(--text)',
-              font: 'inherit',
-              cursor: 'pointer'
-            }}
           >
             <option value="default">Sortuj: Domyślnie</option>
             <option value="rating-desc">Sortuj: Najwyższa ocena</option>
             <option value="title-asc">Sortuj: Alfabetycznie (A–Z)</option>
           </select>
 
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginLeft: 'auto' }}>
+          <span className="games-count">
             Znaleziono: <strong>{filteredGames.length}</strong> z {gamesData.length}
           </span>
         </div>
